@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Navegación, Equipos y Sistemas – Set 2 (100)</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;padding:20px}
+.container{max-width:1250px;margin:auto;background:#fff;padding:20px;border-radius:8px}
+h1{text-align:center}
+.question{margin-bottom:14px}
+.options button{display:block;width:100%;margin:4px 0;padding:10px;border:1px solid #ccc;border-radius:5px;cursor:pointer;background:#eee;text-align:left}
+.options button.correct{background:#c8f7c5;border-color:#2ecc71}
+.options button.wrong{background:#f7c5c5;border-color:#e74c3c}
+.explanation{font-size:.9em;margin-top:5px}
+#score{font-weight:bold;margin:15px 0}
+#final{display:none;text-align:center}
+#finish{background:#333;color:#fff;padding:10px 20px;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Navegación, Equipos y Sistemas – Set 2 (100 preguntas)</h1>
+<div id="score">Aciertos: 0 | Errores: 0</div>
+<div id="quiz"></div>
+<button id="finish" onclick="finishTest()">Finalizar test</button>
+<div id="final"></div>
+</div>
+
+<script>
+const questions = [
+/* 1–20 Conceptos generales */
+{q:"1. El objetivo principal de los sistemas de navegación es:",a:["Separar tráfico","Determinar posición, rumbo y trayectoria","Evitar meteorología","Gestionar capacidad"],c:1,e:"Función básica."},
+{q:"2. La navegación moderna se basa en el principio de:",a:["Red fija","Trayectorias libres","Rutas obligatorias","Control visual"],c:1,e:"Flexibilidad."},
+{q:"3. El ATM utiliza la navegación para:",a:["Guiar aeronaves","Planificar y ejecutar trayectorias","Separar verticalmente","Gestionar aeropuertos"],c:1,e:"Soporte al ATM."},
+{q:"4. La exactitud de navegación se refiere a:",a:["Disponibilidad","Error máximo permitido","Continuidad","Integridad"],c:1,e:"Precisión lateral/vertical."},
+{q:"5. La integridad indica:",a:["Disponibilidad del sistema","Confianza en la información","Capacidad del piloto","Redundancia"],c:1,e:"Alerta ante fallo."},
+
+{q:"6. La continuidad mide:",a:["Tiempo operativo sin interrupciones","Precisión","Cobertura","Alcance"],c:0,e:"Servicio continuo."},
+{q:"7. La disponibilidad es:",a:["Exactitud","Probabilidad de estar operativo","Alerta de fallo","Cobertura"],c:1,e:"Porcentaje de tiempo."},
+{q:"8. Un fallo de integridad es crítico porque:",a:["Reduce precisión","No avisa al usuario","Aumenta carga","Reduce cobertura"],c:1,e:"Riesgo operacional."},
+{q:"9. Los requisitos de navegación aumentan en:",a:["Ruta","Crucero","Aproximación","Oceánica"],c:2,e:"Fase crítica."},
+{q:"10. La navegación aérea moderna es:",a:["Visual","Terrestre","Basada en prestaciones","Inercial"],c:2,e:"PBN."},
+
+/* 21–40 RNAV / RNP / PBN */
+{q:"11. PBN elimina la dependencia de:",a:["GNSS","Prestaciones","Sensores concretos","Procedimientos"],c:2,e:"Independiente del sensor."},
+{q:"12. RNAV permite navegar:",a:["Solo entre radioayudas","Entre puntos definidos","Solo visual","Solo GNSS"],c:1,e:"Waypoints."},
+{q:"13. RNP añade a RNAV:",a:["Mayor alcance","Alerta a bordo","Más sensores","Más rutas"],c:1,e:"Monitorización."},
+{q:"14. RNAV sin alerta a bordo implica:",a:["Mayor seguridad","Menor supervisión","Dependencia ATC","Mayor riesgo"],c:2,e:"Control externo."},
+{q:"15. El valor RNP 1 indica:",a:["1 NM el 100% del tiempo","1 NM el 95% del tiempo","1 km","1 grado"],c:1,e:"Definición OACI."},
+
+{q:"16. RNP AR APCH requiere:",a:["Autorización especial","GNSS básico","DME","VOR"],c:0,e:"Autorización requerida."},
+{q:"17. RNAV 1 se emplea típicamente en:",a:["Ruta","SID/STAR","Oceánica","Visual"],c:1,e:"Terminal."},
+{q:"18. RNAV 10 se asocia a:",a:["Terminal","Continental","Oceánica","Aproximación"],c:2,e:"Gran separación."},
+{q:"19. El beneficio principal del PBN es:",a:["Más radioayudas","Eficiencia y capacidad","Menos ATC","Menos precisión"],c:1,e:"Optimización."},
+{q:"20. PBN facilita:",a:["Rutas fijas","Trayectorias 4D","Separación radar","Vigilancia primaria"],c:1,e:"Gestión avanzada."},
+
+/* 41–60 Radioayudas */
+{q:"21. El NDB opera en:",a:["VHF","UHF","MF/LF","HF"],c:2,e:"Baja frecuencia."},
+{q:"22. El ADF indica:",a:["Rumbo a la estación","Radial","Distancia","Altitud"],c:0,e:"Bearing relativo."},
+{q:"23. El NDB es sensible a:",a:["Interferencias eléctricas","Altitud","Presión","Viento"],c:0,e:"Tormentas."},
+{q:"24. El VOR proporciona:",a:["Distancia","Radiales","Altura","Tiempo"],c:1,e:"Líneas de posición."},
+{q:"25. El error de cono de silencio afecta a:",a:["NDB","VOR","DME","ILS"],c:1,e:"Sobre la estación."},
+
+{q:"26. El DME mide:",a:["Distancia horizontal","Distancia oblicua","Altura","Rumbo"],c:1,e:"Slant range."},
+{q:"27. A baja altitud cerca del DME:",a:["La distancia es precisa","La distancia es mayor que horizontal","No funciona","Da rumbo"],c:1,e:"Error geométrico."},
+{q:"28. VOR/DME permite conocer:",a:["Posición 2D","Posición 3D","Solo rumbo","Solo distancia"],c:0,e:"Intersección."},
+{q:"29. El alcance del VOR depende de:",a:["Potencia","Altitud de la aeronave","Hora","Clima"],c:1,e:"Línea de vista."},
+{q:"30. El VOR es menos sensible a:",a:["Interferencias","Tormentas","Efecto nocturno","Orografía"],c:2,e:"Ventaja VHF."},
+
+/* 61–80 ILS / Visual */
+{q:"31. El ILS es un sistema:",a:["No preciso","De precisión","Visual","Satélite"],c:1,e:"Guía lateral y vertical."},
+{q:"32. El localizador define:",a:["Altura","Alineación","Pendiente","Distancia"],c:1,e:"Eje pista."},
+{q:"33. La senda de planeo típica es de:",a:["2°","2,5°","3°","3,5°"],c:2,e:"Estándar."},
+{q:"34. Un ILS CAT I permite descender hasta:",a:["200 ft","100 ft","50 ft","0 ft"],c:0,e:"DH típica."},
+{q:"35. La protección de señal ILS es crítica para:",a:["Evitar interferencias","Aumentar alcance","Mejorar GNSS","Reducir coste"],c:0,e:"Integridad."},
+
+{q:"36. El PAPI es:",a:["Radioayuda","Ayuda visual","Sistema satélite","Radar"],c:1,e:"Visual."},
+{q:"37. Dos blancas y dos rojas indican:",a:["Muy alto","Muy bajo","En senda","Fallo"],c:2,e:"Correcto."},
+{q:"38. El VASI se diferencia del PAPI por:",a:["Colores","Número de luces","Principio","Uso nocturno"],c:1,e:"Configuración."},
+{q:"39. Las ayudas visuales dependen de:",a:["Meteorología","Electricidad","Posición GNSS","INS"],c:0,e:"Visibilidad."},
+{q:"40. Las ayudas visuales son críticas en:",a:["Ruta","Crucero","Aproximación","Oceánica"],c:2,e:"Fase final."},
+
+/* 81–100 GNSS / Vigilancia */
+{q:"41. GNSS proporciona:",a:["Solo posición","Posición, velocidad y tiempo","Solo tiempo","Solo rumbo"],c:1,e:"Sistema global."},
+{q:"42. Para solución GNSS 3D se necesitan:",a:["3 satélites","4 satélites","5 satélites","6 satélites"],c:1,e:"Reloj."},
+{q:"43. El SBAS mejora:",a:["Disponibilidad","Exactitud e integridad","Cobertura global","Autonomía"],c:1,e:"Correcciones."},
+{q:"44. EGNOS cubre:",a:["Todo el mundo","Europa","Zona local","Oceánica"],c:1,e:"Regional."},
+{q:"45. El GBAS se asocia a:",a:["Ruta","Aproximación de precisión","Crucero","Visual"],c:1,e:"Área aeropuerto."},
+
+{q:"46. El ABAS usa:",a:["Infraestructura tierra","Satélites GEO","Sensores a bordo","Radar"],c:2,e:"RAIM."},
+{q:"47. El INS se caracteriza por:",a:["No depender de señales externas","Alta precisión permanente","No tener error","Ser visual"],c:0,e:"Autónomo."},
+{q:"48. El INS deriva porque:",a:["Pierde señal","Errores se integran","Falla el reloj","Depende del viento"],c:1,e:"Error acumulativo."},
+{q:"49. El radar primario detecta:",a:["Solo cooperativos","Cualquier objeto","Solo transpondedor","Solo ADS"],c:1,e:"No cooperativo."},
+{q:"50. El SSR obtiene información mediante:",a:["Eco","Respuesta del transpondedor","Satélite","INS"],c:1,e:"Cooperativo."},
+
+{q:"51. El ADS-C se basa en:",a:["Radiodifusión","Contrato","Radar","Interrogación"],c:1,e:"Contract."},
+{q:"52. El ADS-B transmite:",a:["Bajo demanda","Por contrato","De forma continua","Solo radar"],c:2,e:"Broadcast."},
+{q:"53. La vigilancia ADS depende de:",a:["ATC","Aeronave","Radar","ILS"],c:1,e:"Datos a bordo."},
+{q:"54. El uso combinado de sensores mejora:",a:["Coste","Redundancia","Complejidad","Consumo"],c:1,e:"Seguridad."},
+{q:"55. La pérdida de GNSS afecta más a:",a:["RNAV basada en radioayudas","PBN satelital","Visual","INS"],c:1,e:"Dependencia GNSS."},
+
+{q:"56. La mitigación ante pérdida GNSS incluye:",a:["Apagar sistemas","Uso de DME/DME","Visual","Radar"],c:1,e:"Respaldo."},
+{q:"57. DME/DME permite:",a:["Navegación 3D","Navegación RNAV","Solo distancia","Solo visual"],c:1,e:"Alternativa GNSS."},
+{q:"58. La precisión DME/DME depende de:",a:["Geometría","Altitud","Viento","Hora"],c:0,e:"Geometría estaciones."},
+{q:"59. La redundancia en navegación busca:",a:["Eliminar errores","Reducir coste","Mantener servicio","Aumentar carga"],c:2,e:"Continuidad."},
+{q:"60. El concepto CNS-ATM integra navegación con:",a:["Control","Vigilancia y comunicaciones","Meteorología","Gestión aeroportuaria"],c:1,e:"Sistema global."},
+
+{q:"61. El futuro de la navegación apunta a:",a:["Más radioayudas","Mayor PBN","Menos GNSS","Solo visual"],c:1,e:"Tendencia OACI."},
+{q:"62. La interoperabilidad es clave para:",a:["Coste","Seguridad","Operación global","Velocidad"],c:2,e:"ATM global."},
+{q:"63. La degradación gradual es preferible a:",a:["Fallo súbito","Mayor precisión","Más coste","Más carga"],c:0,e:"Diseño seguro."},
+{q:"64. La arquitectura CNS moderna es:",a:["Monolítica","Distribuida","Manual","Local"],c:1,e:"Red."},
+{q:"65. El piloto monitoriza navegación mediante:",a:["ATC","Equipos a bordo","Radar","Visual"],c:1,e:"Responsabilidad compartida."},
+
+{q:"66. El ATC usa navegación para:",a:["Separar","Predecir trayectorias","Guiar visualmente","Controlar motores"],c:1,e:"Planificación."},
+{q:"67. La degradación de exactitud puede requerir:",a:["Continuar","Aumentar separación","Ignorar","Acelerar"],c:1,e:"Mitigación."},
+{q:"68. La pérdida de integridad obliga a:",a:["Continuar","Cambiar procedimiento","Reducir velocidad","Nada"],c:1,e:"Acción inmediata."},
+{q:"69. La navegación es un elemento:",a:["Aislado","Crítico del ATM","Secundario","Opcional"],c:1,e:"Sistema crítico."},
+{q:"70. El objetivo final de los sistemas de navegación es:",a:["Velocidad","Eficiencia","Seguridad operacional","Coste"],c:2,e:"Pregunta ENAIRE."}
+];
+
+let score=0, errors=0;
+const quiz=document.getElementById("quiz");
+
+questions.forEach(q=>{
+  const div=document.createElement("div");
+  div.className="question";
+  div.innerHTML=`<p><b>${q.q}</b></p>`;
+  const opts=document.createElement("div");
+  opts.className="options";
+  q.a.forEach((opt,j)=>{
+    const b=document.createElement("button");
+    b.innerText=String.fromCharCode(97+j)+") "+opt;
+    b.onclick=()=>{
+      if(b.classList.contains("correct")||b.classList.contains("wrong")) return;
+      if(j===q.c){ b.classList.add("correct"); score++; }
+      else{ b.classList.add("wrong"); errors++; opts.children[q.c].classList.add("correct"); }
+      document.getElementById("score").innerText=`Aciertos: ${score} | Errores: ${errors}`;
+      const exp=document.createElement("div");
+      exp.className="explanation";
+      exp.innerText=q.e;
+      div.appendChild(exp);
+    };
+    opts.appendChild(b);
+  });
+  div.appendChild(opts);
+  quiz.appendChild(div);
+});
+
+function finishTest(){
+  const nota=Math.max(0, score - errors*0.33).toFixed(2);
+  const final=document.getElementById("final");
+  final.style.display="block";
+  final.innerHTML=`<h2>Resultado final</h2><p><b>${nota} / 50</b></p><p><b>${nota>=25?"APROBADO":"SUSPENSO"}</b></p>`;
+}
+</script>
+</body>
+</html>
